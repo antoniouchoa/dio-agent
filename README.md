@@ -69,12 +69,39 @@ Copie, preencha o que está entre colchetes e envie. Não precisa de formato per
 **🗺️ Plano de estudos**
 
 ```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+Excelente ponto de partida! Como você já está em um nível avançado e tem 15 horas por semana (3h/dia, de segunda a sexta), você consegue acelerar esse módulo de 20 horas e já conectar com a trilha da DIO e sua certificação Android.
+
+Resumo do seu plano
+Objetivo: Obter certificação Android.
+Perfil: Nível avançado | 15h/semana (3h/dia, seg–sex).
+Base na DIO: Na DIO, o caminho alinhado ao seu objetivo é a Carreira Mobile Developer (que reúne a Formação Android Developer em dio.me/#careers), além das Acelerações e Bootcamps de Android/Kotlin que abrem na plataforma para prática e certificação.
+Cronograma adaptado (2 semanas — 3h/dia, seg a sex)
+
+Como seu módulo tem 20h previstas e você dispõe de 30h nessas duas semanas, distribuí as aulas mantendo o ritmo prático e deixando espaço para aprofundar no projeto TaskFlow e já engatar na Formação/certificação:
+
+Semana 1 — Kotlin Avançado + Base Reativa (15h)
+Segunda (3h): Aula 1 (Recursos avançados + entrega do ApiResult com Sealed Class) + início da Aula 2 (Generics, in/out, reified, inline).
+Terça (3h): Conclusão da Aula 2 (Repository genérico) + Aula 3 (Fundamentos de Coroutines: suspend, launch vs async, Dispatchers, withContext + rotina com duas fontes).
+Quarta (3h): Aula 4 (Structured Concurrency: Job vs SupervisorJob, cancelamento cooperativo, withTimeout, exceções) + Aula 5 (Revisão, refatoração e teste técnico da semana).
+Quinta (3h): Aula 6 (Flow: Cold vs Hot, operadores map, filter, combine, zip, debounce + flatMapLatest para busca reativa).
+Sexta (3h): Aula 7 (StateFlow vs SharedFlow, stateIn/shareIn, eventos de interface e gerenciamento de estado).
+Semana 2 — Android, Testes e Projeto TaskFlow (15h)
+Segunda (3h): Aula 8 (viewModelScope, repeatOnLifecycle, collectAsStateWithLifecycle) + início da Aula 9 (kotlinx-coroutines-test, runTest, StandardTestDispatcher).
+Terça (3h): Conclusão da Aula 9 (testes de cancelamento, falhas e tempo) + início da Aula 10 (estruturação do TaskFlow).
+Quarta e Quinta (6h): Desenvolvimento do projeto prático TaskFlow (MVVM, Flow, StateFlow, SharedFlow, tratamento correto de CancellationException, UI em Compose ou XML e suíte de testes).
+Sexta (3h): Avaliação final do módulo (meta ≥ 80 pontos), revisão de código, documentação das decisões técnicas no README.md (ideal para portfólio e Desafios de Projeto da DIO) e transição para os próximos módulos da Formação Android Developer / estudo direcionado à certificação.
+Marcos de progresso
+Fim da Quarta (Sem. 1): ApiResult, Repository genérico e fluxo concorrente resiliente concluídos.
+Fim da Sexta (Sem. 1): Busca reativa com Flow e gerenciamento de estado com StateFlow/SharedFlow funcionando.
+Fim da Terça (Sem. 2): ViewModel integrado ao ciclo de vida e coberto por testes automatizados.
+Fim da Sexta (Sem. 2): Projeto TaskFlow publicado no GitHub e avaliação técnica finalizada.
+
+Dica de constância: Quando estiver inscrito na trilha da DIO, configure a ferramenta Meta de Estudo para 3h/dia de segunda a sexta — ela ajuda a acompanhar o progresso e envia lembretes para manter o ritmo.
+
+Referências oficiais de apoio
+Documentação oficial do Kotlin
+Coroutines no Android (Android Developers)
+Testes de Coroutines e Flow (Android Developers)
 ```
 
 **🔓 Destravar desafio**
