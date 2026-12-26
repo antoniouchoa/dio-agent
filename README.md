@@ -76,391 +76,113 @@ Quero montar um plano de estudos.
 - Tempo disponível:  3 hora por dia, de segunda a sexta
 
 ```
-Kotlin avançado e programação assíncrona
-Nível: intermediário → avançado
-Duração: 2 semanas
-Carga horária: 20 horas (10 horas por semana)
-Formato: teoria + exercícios + projeto prático
-1. Objetivos de aprendizagem
-Ao concluir este módulo, você deverá ser capaz de:
-1. Utilizar recursos avançados da linguagem Kotlin.
-2. Criar abstrações reutilizáveis com Generics e funções de ordem
-   superior.
-3. Compreender o funcionamento de Coroutines.
-4. Gerenciar concorrência com Structured Concurrency.
-5. Trabalhar com cancelamento e tratamento de exceções.
-6. Construir fluxos reativos utilizando Flow.
-7. Integrar Coroutines e Flow com ViewModels Android.
-8. Testar operações assíncronas.
-O foco não será decorar sintaxe, mas entender o comportamento do código
-e justificar as decisões técnicas tomadas.
-2. Organização das aulas
-Semana 1 --- Kotlin avançado
-Carga horária: 10 horas --- cinco aulas de duas horas.
-Aula 1 --- Recursos avançados da linguagem (2 horas)
-Conteúdo: Data Classes, Sealed Classes, Object, Companion Object,
-Extension Functions, Scope Functions (let, run, with, apply,
-also), Null Safety e operador Elvis.
+1. Estrutura Diária (3 horas / dia — Seg a Sex)
 
-Exercícios: - Criar uma hierarquia de resultados usando Sealed
-Classes. - Implementar funções de extensão para manipulação de
-strings. - Refatorar código utilizando Scope Functions.
+Como seu nível já é avançado, o foco sai da sintaxe básica e vai para comportamento interno, decisões técnicas, casos de borda (cancelamento/exceções) e testabilidade:
 
-Entrega: uma classe ApiResult capaz de representar sucesso, erro e
-carregamento.
-Aula 2 --- Generics e abstrações (2 horas)
-Conteúdo: Generic Types, Type Constraints, Variance (in e out),
-Reified Types, Inline Functions e Higher-Order Functions.
+Bloco	Tempo	Foco
+1. Teoria direcionada	30 min	Ir direto aos internals e trade-offs (ex.: Job vs SupervisorJob, Cold vs Hot Flow).
+2. Prática e desafio	60 min	Resolver os exercícios da aula e o desafio técnico com foco em código limpo.
+3. Revisão e refatoração	30 min	Anotar decisões técnicas e revisar legibilidade/null safety (padrão de code review da DIO).
+4. Bloco Estratégico (Extra)	60 min	Sem. 1: Tópicos de Certificação Android + arquitetura.
+Sem. 2: Construção robusta do projeto TaskFlow + testes.
+2. Cronograma das 2 Semanas (30h totais)
+Semana 1 — Kotlin Avançado & Structured Concurrency (15h)
+Segunda (Aula 1 — Recursos avançados): Sealed Classes, Data Classes, Scope Functions, Null Safety.
+Entrega: ApiResult (Loading, Success, Error).
++1h Extra: Estruturar o repositório do TaskFlow no GitHub (commits semânticos + README base) e revisar diretrizes de certificação Android.
+Terça (Aula 2 — Generics e abstrações): Variância (in/out), reified, inline, Higher-Order Functions.
+Entrega: Repository genérico e funções de transformação reutilizáveis.
++1h Extra: Praticar questões de Kotlin/Arquitetura voltadas à certificação.
+Quarta (Aula 3 — Fundamentos de Coroutines): Threads vs Coroutines, suspend, launch vs async, Dispatchers, withContext.
+Entrega: Rotina concorrente combinando duas fontes de dados.
++1h Extra: Revisar ciclo de vida de componentes Android e main-safety.
+Quinta (Aula 4 — Structured Concurrency): Hierarquia de Job, SupervisorJob, cancelamento cooperativo, withTimeout, coroutineScope vs supervisorScope.
+Entrega: Fluxo concorrente resiliente a falhas (garantindo relançamento de CancellationException).
++1h Extra: Desenhar a arquitetura MVVM + camadas (data, domain, presentation) do TaskFlow.
+Sexta (Aula 5 — Revisão e avaliação): Caça a bugs de concorrência, refatoração dos exercícios da semana e simulado técnico curto.
+Semana 2 — Flow, Android & Projeto TaskFlow (15h)
+Segunda (Aula 6 — Flow): Cold vs Hot Flow, operadores (map, filter, transform, combine, zip, flatMapLatest, debounce).
+Entrega: Mecanismo de pesquisa reativo.
++1h Extra: Implementar camadas domain e data (repositório simulado com falhas e delay) no TaskFlow.
+Terça (Aula 7 — StateFlow e SharedFlow): Diferenças, replay, buffer, stateIn, shareIn.
+Entrega: Gerenciamento de estado e eventos únicos de UI.
++1h Extra: Implementar TaskViewModel e TaskUiState no TaskFlow usando fluxos derivados (combine de busca + filtro + lista).
+Quarta (Aula 8 — Coroutines no Android): viewModelScope, lifecycleScope, repeatOnLifecycle, collectAsStateWithLifecycle.
+Entrega: ViewModel integrado à UI respeitando o ciclo de vida.
++1h Extra: Construir a tela do TaskFlow (preferencialmente em Jetpack Compose, que tem peso forte em certificações e vagas atuais).
+Quinta (Aula 9 — Testes de Coroutines e Flow): kotlinx-coroutines-test, runTest, StandardTestDispatcher, advanceUntilIdle, testes de cancelamento e erro.
+Entrega: Testes automatizados do ViewModel.
++1h Extra: Finalizar a suíte de testes unitários do TaskFlow cobrindo sucesso, erro, busca com debounce e cancelamento.
+Sexta (Aula 10 — Projeto e avaliação final): Revisão geral de arquitetura, execução de todos os testes e documentação das decisões técnicas no README do TaskFlow.
+3. Como conectar isso à DIO e à Certificação Android
+Para DIO (Aceleração / Carreira):
+Trate o TaskFlow como projeto de portfólio, não só exercício: inclua no README por que usou StateFlow para estado vs SharedFlow para eventos, por que relançar CancellationException e como testou os Dispatchers. Isso se destaca muito em desafios técnicos e entrevistas de Aceleração.
+Para a Certificação Android (após essas 2 semanas):
+Este módulo cobre o núcleo de Kotlin + Assincronismo + ViewModel/State + Testes.
+Na sequência (Semanas 3+), vale direcionar suas 3h/dia para os pilares complementares mais cobrados em certificação: Jetpack Compose avançado e Navegação, Persistência local (Room + DataStore), Background Work (WorkManager), Injeção de Dependência (Hilt) e Testes de UI.
 
-Exercícios: - Criar um Repository genérico. - Implementar uma função
-genérica de transformação. - Criar uma função inline com parâmetro
-reificado.
 
-Entrega: uma abstração reutilizável para operações de consulta.
-Aula 3 --- Fundamentos de Coroutines (2 horas)
-Conteúdo: Coroutines, diferenças entre Threads e Coroutines,
-suspend, launch, async, CoroutineScope, Dispatchers e
-withContext.
-
-Exercícios: - Executar operações concorrentes. - Comparar launch e
-async. - Trabalhar com diferentes Dispatchers. - Implementar chamadas
-assíncronas simuladas.
-
-Entrega: uma rotina que consulta duas fontes de dados e combina seus
-resultados.
-Aula 4 --- Structured Concurrency (2 horas)
-Conteúdo: hierarquia de Jobs, Job e SupervisorJob, cancelamento
-cooperativo, timeout, propagação de exceções, coroutineScope e
-supervisorScope.
-
-Exercícios: - Simular falha em uma tarefa concorrente. - Identificar
-propagação de cancelamento. - Implementar tratamento independente de
-falhas. - Trabalhar com withTimeout.
-
-Entrega: um fluxo concorrente resiliente a falhas.
-Aula 5 --- Revisão e avaliação (2 horas)
-Atividades: resolver desafios de Kotlin, analisar código com
-problemas de concorrência, refatorar implementações e fazer um pequeno
-teste técnico.
-
-Entrega: exercícios da semana concluídos e código revisado.
-Semana 2 --- Coroutines e Flow na prática
-Carga horária: 10 horas --- cinco aulas de duas horas.
-Aula 6 --- Flow: programação reativa (2 horas)
-Conteúdo: Flow, Cold Flow e Hot Flow, flow { }, emit(),
-collect(), operadores map, filter, transform, combine, zip e
-flatMapLatest.
-
-Exercícios: - Criar um Flow que emite uma sequência de dados. -
-Filtrar e transformar resultados. - Combinar dois fluxos de dados. -
-Implementar busca com debounce e flatMapLatest.
-
-Entrega: mecanismo de pesquisa reativo.
-Aula 7 --- StateFlow e SharedFlow (2 horas)
-Conteúdo: diferenças entre StateFlow e SharedFlow,
-MutableStateFlow, StateFlow, MutableSharedFlow, SharedFlow,
-replay, buffer, emissão e coleta de estados, stateIn e shareIn.
-
-Exercícios: - Criar um gerenciamento de estado. - Emitir eventos de
-interface. - Trabalhar com múltiplos coletores. - Simular atualização de
-estado de uma tela.
-
-Entrega: gerenciamento de estado de uma tela de tarefas.
-Aula 8 --- Coroutines no Android (2 horas)
-Conteúdo: viewModelScope, lifecycleScope, integração com
-ViewModel, repeatOnLifecycle, consumo de Flow na interface e
-tratamento de estados de carregamento e erro.
-
-Exercícios: - Implementar um ViewModel. - Expor um StateFlow para a
-interface. - Consumir dados utilizando collectAsStateWithLifecycle. -
-Garantir que a coleta respeite o ciclo de vida.
-
-Entrega: ViewModel integrado a uma tela Android.
-Aula 9 --- Testes de Coroutines e Flow (2 horas)
-Conteúdo: kotlinx-coroutines-test, runTest, TestDispatcher,
-StandardTestDispatcher, advanceUntilIdle, testes de StateFlow e
-Flow, testes de cancelamento e erros.
-
-Exercícios: - Testar uma função suspend. - Testar emissão de
-estados. - Simular falhas. - Validar cancelamento. - Controlar o tempo
-em testes.
-
-Entrega: testes automatizados para o ViewModel e suas operações
-assíncronas.
-Aula 10 --- Projeto e avaliação final (2 horas)
-Atividades: integrar Kotlin avançado, Coroutines e Flow; revisar
-arquitetura e organização; executar testes; resolver problemas de
-concorrência; documentar decisões técnicas.
-
-Entrega: projeto funcional e avaliação técnica.
-3. Projeto prático --- TaskFlow
-Gerenciamento reativo de tarefas
-O objetivo é criar uma pequena aplicação que demonstre o domínio de
-Kotlin e programação assíncrona.
-
-Requisitos funcionais: 1. Listar tarefas. 2. Pesquisar tarefas por
-nome. 3. Filtrar tarefas por status. 4. Atualizar o status de uma
-tarefa. 5. Simular carregamento de dados de uma API. 6. Tratar erros de
-comunicação. 7. Atualizar a interface automaticamente.
-
-Requisitos técnicos:
-
-  Recurso          Tecnologia
-  Linguagem        Kotlin
-Arquitetura      MVVM
-Concorrência     Coroutines
-Fluxo de dados   Flow
-Estado da tela   StateFlow
-Eventos          SharedFlow, quando apropriado
-Testes           JUnit + Coroutines Test
-Interface        XML ou Jetpack Compose
-Estrutura inicial sugerida
-taskflow/
-├── data/
-│   ├── model/Task.kt
-│   └── repository/TaskRepositoryImpl.kt
-├── domain/
-│   ├── model/Task.kt
-│   └── repository/TaskRepository.kt
-├── presentation/
-│   ├── viewmodel/TaskViewModel.kt
-│   └── state/TaskUiState.kt
-└── MainActivity.kt
-Exemplo de estado da tela
-data class TaskUiState(
-    val tasks: List<Task> = emptyList(),
-    val isLoading: Boolean = false,
-    val error: String? = null
-)
-Exemplo inicial de ViewModel
-class TaskViewModel(
-    private val repository: TaskRepository
-) : ViewModel() {
-
-    private val _uiState =
-        MutableStateFlow(TaskUiState())
-
-    val uiState: StateFlow<TaskUiState> =
-        _uiState.asStateFlow()
-
-    fun loadTasks() {
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(isLoading = true, error = null)
-            }
-
-            try {
-                val tasks = repository.getTasks()
-
-                _uiState.update {
-                    it.copy(tasks = tasks, isLoading = false)
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        error = e.message ?: "Erro inesperado"
-                    )
-                }
-            }
-        }
-    }
-}
-Esse exemplo é um ponto de partida, não a implementação final. O módulo
-deverá evoluí-lo para uma solução mais robusta, com estados derivados de
-Flow, separação de responsabilidades e testes. CancellationException
-deve ser relançada, e não tratada como erro comum, para preservar o
-cancelamento cooperativo das Coroutines.
-4. Critérios de avaliação
-  Critério                      Pontuação
-  Kotlin avançado                      15
-Generics e abstrações                10
-Coroutines e concorrência            25
-Flow e StateFlow                     20
-Integração Android                   10
-Testes automatizados                 10
-Projeto prático                      10
-Total                       100
-
-Meta de aprovação: 80 pontos, com todos os requisitos críticos de
-concorrência e cancelamento atendidos.
-Rubrica de avaliação
-  Nível                               Resultado esperado
-  Excelente                           Implementa e justifica decisões
-técnicas.
-
-  Bom                                 Implementa corretamente, com
-pequenas dificuldades.
-
-  Em desenvolvimento                  Conhece os conceitos, mas tem
-dificuldades na aplicação.
-Insuficiente                        Não consegue explicar ou
-implementar o conceito.
-Além da nota, haverá revisão de código considerando legibilidade,
-tratamento de erros, separação de responsabilidades e testabilidade.
-5. Distribuição das 10 horas semanais
-Divida cada semana em cinco sessões de duas horas.
-
-  Atividade                Tempo por sessão
-  Estudo teórico                 40 minutos
-Exercícios de código           50 minutos
-Revisão e anotações            20 minutos
-Desafio técnico                10 minutos
-Total                 120 minutos
-
-Na segunda semana, o tempo de desafio técnico poderá ser incorporado ao
-projeto prático.
-6. Materiais de referência
-- Kotlin Documentation ---
-  linguagem Kotlin.
-- Kotlin
-  Coroutines
-  --- programação assíncrona.
-- Kotlin Flow --- programação
-  reativa.
-- Coroutines on
-  Android ---
-  integração com Android.
-- StateFlow e
-  SharedFlow
-  --- gerenciamento de estados.
-- Testing
-  Coroutines
-  --- testes automatizados.
-7. Primeiro desafio técnico --- Aula 1
-Implementação de um sistema de resultados de API
-Crie uma estrutura Kotlin utilizando Sealed Class para representar:
-1. Loading: operação em andamento.
-2. Success: operação concluída com sucesso, contendo os dados.
-3. Error: operação concluída com falha, contendo uma mensagem.
-Requisitos: - Utilize Generics para permitir diferentes tipos de
-dados. - Implemente uma função que receba esse resultado e identifique
-sua situação. - Utilize when para tratar todos os estados. - Evite
-utilização desnecessária de !!. - Explique por que escolheu Sealed
-Class em vez de uma interface comum.
-Exemplo de comportamento esperado
-ApiResult.Loading
-
-ApiResult.Success(
-    data = listOf("Android", "Kotlin")
-)
-
-ApiResult.Error(
-    message = "Falha na comunicação"
-)
-Critérios de correção do desafio
-  Critério                              Pontuação
-  Modelagem com Sealed Class                   30
-Utilização correta de Generics               20
-Tratamento dos estados com when            20
-Segurança de tipos e null safety             15
-Justificativa técnica                        15
-Total                               100
-
-Meta: 80 pontos.
-8. Como será conduzida a preparação
-1. Estudar o conteúdo da aula.
-2. Resolver os exercícios propostos.
-3. Enviar o código para revisão.
-4. Receber apontamentos sobre problemas e melhorias.
-5. Refatorar a implementação.
-6. Aplicar o conhecimento no projeto TaskFlow.
-7. Realizar a avaliação do módulo.
-A primeira correção será usada como diagnóstico prático para ajustar a
-dificuldade das próximas aulas.
-Checklist de conclusão
-Semana 1
-- [ ] Aula 1 --- Recursos avançados da linguagem.
-- [ ] Aula 2 --- Generics e abstrações.
-- [ ] Aula 3 --- Fundamentos de Coroutines.
-- [ ] Aula 4 --- Structured Concurrency.
-- [ ] Aula 5 --- Revisão e avaliação.
-Semana 2
-- [ ] Aula 6 --- Flow.
-- [ ] Aula 7 --- StateFlow e SharedFlow.
-- [ ] Aula 8 --- Coroutines no Android.
-- [ ] Aula 9 --- Testes de Coroutines e Flow.
-- [ ] Aula 10 --- Projeto e avaliação final.
-Entregas finais
-- [ ] Sistema genérico de resultados de API.
-- [ ] Exercícios de Kotlin avançado.
-- [ ] Implementação de operações concorrentes.
-- [ ] Fluxos reativos com Flow.
-- [ ] ViewModel integrado com StateFlow.
-- [ ] Testes automatizados.
-- [ ] Projeto TaskFlow funcional.
-- [ ] Revisão técnica e avaliação final.
-Resultado esperado: concluir o módulo dominando os principais
-recursos avançados de Kotlin, compreendendo concorrência estruturada e
-programação reativa, e aplicando esses conhecimentos em uma
-implementação Android testável e organizada.
 ```
 
 **🔓 Destravar desafio**
 
 ```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
+Estou travado em um Desafio de Código da DIO.
+- O que o desafio pede:
+
+
+Descrição
+Uma nova feature para um sistema bancário foi analisada pela equipe de desenvolvimento e será uma das tarefas a serem trabalhadas durante a sprint, como desenvolvedor da empresa você recebeu os requisitos para a nova implementação que consiste em uma solução algorítmica que permita aos clientes realizarem saques em caixas eletrônicos. No entanto, existem algumas regras a serem seguidas para garantir que um saque possa ser realizado com sucesso.
+
+Regras do saque:
+
+- Cada cliente digitará o valor do seu saldoTotal de sua conta bancária e o valorSaque.
+- Um saque só pode ser realizado se o saldoDisponível na conta for igual ou superior ao valor solicitado.
+- Se o saldo for suficiente, o valor solicitado deve ser subtraído do saldo disponível, indicando que o saque foi realizado.
+- Se o saldo for insuficiente, o saque não deve ser realizado e uma mensagem adequada deve ser exibida.
+
+Entrada
+A entrada consiste em dois valores inteiros que representam o total do saldo da conta e o valor do saque.
+
+Saída
+Se o saque for realizado com sucesso, exibir a mensagem "Saque realizado com sucesso! Novo saldo: {saldo}", onde {saldo} é o novo saldo disponível na conta.
+
+Se o saque não for possível devido a saldo insuficiente, exibir a mensagem "Saldo insuficiente. Saque nao realizado!"
+
+Exemplos
+A tabela abaixo apresenta exemplos com alguns dados de entrada e suas respectivas saídas esperadas. Certifique-se de testar seu programa com esses exemplos e com outros casos possíveis.
+
+
+- Onde eu travei: não entende o que fazer sobre a informação se o saldo for suficiente
+- Meu código ou repositório: 
 Me ajuda a destravar sem dar a resposta pronta.
 
-Me explica o conceito de StateFlow no contexto android.
-- Meu nível: quero aprofundar
 
-```
-O que é o StateFlow na prática?
-Em resumo, o StateFlow é um detentor de estado observável e "quente" (hot stream) da biblioteca de Coroutines do Kotlin.
+1. O conceito por trás da regra
 
-Ele sempre guarda um único valor atual (o estado mais recente) e notifica qualquer observador sempre que esse valor muda. Diferente de um Flow comum (que é cold e recomeça do zero para cada novo coletor), o StateFlow já está ativo na memória: quem começa a coletar recebe imediatamente o último estado armazenado.
+Quando o enunciado fala "se o saldo for suficiente", ele está descrevendo uma estrutura condicional (if / else).
 
-Uma analogia rápida
-Pense em um placar eletrônico de um estádio:
+Como saber se o saldo é suficiente? O próprio enunciado dá a regra:
 
-Ele sempre está mostrando algum valor (mesmo antes do jogo começar, mostra 0 x 0 — por isso o StateFlow exige um valor inicial).
-Se alguém entra no estádio no meio do segundo tempo e olha para o placar, vê o placar atual na hora (não precisa assistir aos gols anteriores).
-Se o juiz confirmar que o placar continua 2 x 1, o painel não pisca nem avisa ninguém de novo — ele só atualiza quando o valor realmente muda.
-Como isso aparece no código Android
-No Android, o padrão mais comum é manter o estado mutável encapsulado dentro do ViewModel e expor apenas uma versão somente leitura para a UI:
+"o saldoDisponível na conta for igual ou superior ao valor solicitado"
 
-kotlin
+Ou seja, você precisa comparar se o saldo é maior ou igual (>=) ao valor do saque.
 
+2. O que fazer dentro de cada caminho
 
-data class PerfilUiState(
-    val carregando: Boolean = false,
-    val nomeUsuario: String = ""
-)
-class PerfilViewModel : ViewModel() {
-    // Privado e mutável: só o ViewModel altera o estado
-    private val _uiState = MutableStateFlow(PerfilUiState())
-    // Público e imutável: a UI só observa
-    val uiState: StateFlow<PerfilUiState> = _uiState.asStateFlow()
-    fun atualizarNome(novoNome: String) {
-        // Use .update { } para garantir atualização atômica (thread-safe)
-        _uiState.update { estadoAtual ->
-            estadoAtual.copy(nomeUsuario = novoNome)
-        }
-    }
-}
-Na camada de UI, você precisa respeitar o ciclo de vida para não desperdiçar recursos em segundo plano:
+Depois de fazer essa comparação, o seu algoritmo se divide em dois cenários:
 
-No Jetpack Compose: use val state by viewModel.uiState.collectAsStateWithLifecycle() (ele pausa a coleta automaticamente quando a tela sai de foco).
-Em Views / Fragments (XML): colete dentro de viewLifecycleOwner.lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { ... } }.
-3 enganos comuns de quem está aprofundando
-Alterar _uiState.value = _uiState.value.copy(...) direto: se duas coroutines tentarem atualizar o estado ao mesmo tempo, uma pode sobrescrever a mudança da outra (race condition). O .update { ... } resolve isso porque faz a leitura e a escrita de forma atômica.
-Esquecer que o StateFlow faz conflação por equals(): se você emitir um objeto idêntico ao anterior (ou mutar uma lista/objeto por referência em vez de criar uma nova instância com .copy()), os coletores não serão notificados.
-Usar StateFlow para eventos únicos (como abrir uma tela ou mostrar um Toast): como ele sempre reentrega o último valor para novos coletores, ao girar a tela o Toast ou a navegação pode disparar de novo. Para eventos pontuais, o ideal costuma ser Channel ou modelar o evento dentro do próprio estado e limpá-lo após o consumo.
-Se quiser praticar esse fluxo em projetos reais, vale buscar na plataforma da DIO por Cursos ou Formações de desenvolvimento Android com Kotlin, Coroutines e Jetpack Compose — e aplicar esse padrão nos Desafios de Projeto para fixar bem.
+Quando a condição for verdadeira (saldo suficiente):
+Você subtrai o valor do saque do saldo total para descobrir o novo saldo.
+Você exibe a mensagem de sucesso colocando esse novo saldo calculado no lugar de {saldo}.
+Quando a condição for falsa (saldo insuficiente):
+Você não altera o saldo.
+Você exibe a mensagem de saldo insuficiente.
 
-Para a gente seguir no seu ritmo: você já usa StateFlow com Jetpack Compose ou com XML/Views, ou quer aprofundar em algum ponto específico como stateIn e a diferença para o SharedFlow?
+(Dica extra de atenção: nos desafios da DIO, a saída precisa bater exatamente caractere por caractere com o esperado — repare se os testes do seu desafio usam ponto ou exclamação na mensagem de sucesso.)
 ```
 
-
-
-
-```
 
 **💡 Explicar conceito**
 
@@ -511,18 +233,15 @@ Alterar _uiState.value = _uiState.value.copy(...) direto: se duas coroutines ten
 Esquecer que o StateFlow faz conflação por equals(): se você emitir um objeto idêntico ao anterior (ou mutar uma lista/objeto por referência em vez de criar uma nova instância com .copy()), os coletores não serão notificados.
 Usar StateFlow para eventos únicos (como abrir uma tela ou mostrar um Toast): como ele sempre reentrega o último valor para novos coletores, ao girar a tela o Toast ou a navegação pode disparar de novo. Para eventos pontuais, o ideal costuma ser Channel ou modelar o evento dentro do próprio estado e limpá-lo após o consumo.
 Se quiser praticar esse fluxo em projetos reais, vale buscar na plataforma da DIO por Cursos ou Formações de desenvolvimento Android com Kotlin, Coroutines e Jetpack Compose — e aplicar esse padrão nos Desafios de Projeto para fixar bem.
-
-Para a gente seguir no seu ritmo: você já usa StateFlow com Jetpack Compose ou com XML/Views, ou quer aprofundar em algum ponto específico como stateIn e a diferença para o SharedFlow?
-
 ```
 
 **🧭 Caminho AI Builder**
 
 ```
 Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
+- O que quero construir com IA: app de estudos
+- Minha experiência com programação: avançada com desenvolvimento mobile com kotlin.
+- Meu objetivo: mudar de carreira.
 
 Caminho recomendado: Desenvolvimento de SaaS com IA e Claude Code (ou, como complemento/alternativa técnica depois, a Formação Avançada em Orquestração de Agentes de IA).
 Por que combina com você:
